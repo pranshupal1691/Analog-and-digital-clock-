@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Analog & Digital Clock with Poetry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .clock-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .clock-title {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .analog-clock {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 40px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            box-shadow: 
+                20px 20px 60px #d9d9d9,
+                -20px -20px 60px #ffffff;
+            border: 8px solid #e0e0e0;
+        }
+   .clock-face {
+       width: 100%;
+       height: 100%;
+       background-image: url('https://drive.google.com/file/d/1qVocaIl5wgBAzpHG4sQZUvLWwjmP5c_T/view?usp=sharing');
+       background-size: cover;
+       border-radius: 100%;
+       position: relative;
+   }
+   
+
+        .roman-numeral {
+            position: absolute;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .roman-numeral.main {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: 50% 100%;
+            border-radius: 10px 10px 0 0;
+            transform: translateX(-50%);
+        }
+
+        .hour-hand {
+            width: 8px;
+            height: 70px;
+            background: #333;
+            z-index: 3;
+        }
+
+        .minute-hand {
+            width: 6px;
+            height: 100px;
+            background: #667eea;
+            z-index: 2;
+        }
+
+        .second-hand {
+            width: 2px;
+            height: 120px;
+            background: #ff6b6b;
+            z-index: 1;
+        }
+
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            z-index: 4;
+            border: 3px solid #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .digital-clock {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px 40px;
+            border-radius: 20px;
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            margin-top: 20px;
+        }
+
+        .time-segment {
+            display: inline-block;
+            min-width: 60px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 0 5px;
+        }
+
+        .colon {
+            display: inline-block;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .date-display {
+            margin-top: 15px;
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Poetry Gallery Styles */
+        .poetry-gallery {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-title {
+            text-align: center;
+            color: #333;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .poetry-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .poetry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .clock-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #667eea;
+            
+        }
+
+        .poetry-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .shayri-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-family: 'Noto Nastaliq Urdu', 'Segoe UI', serif;
+        }
+
+        .shayri-author {
+            color: #667eea;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                gap: 30px;
+            }
+            
+            .clock-container, .poetry-gallery {
+                padding: 30px 20px;
+            }
+            
+            .analog-clock {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .roman-numeral {
+                font-size: 14px;
+            }
+            
+            .digital-clock {
+                font-size: 2.2rem;
+                padding: 20px 30px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .clock-title, .gallery-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clock-title, .gallery-title {
+                font-size: 1.8rem;
+            }
+            
+            .digital-clock {
+                font-size: 1.8rem;
+            }
+            
+            .shayri-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container"img src="C:\Users\prans\OneDrive\Desktop\desktop shortcut\black box ai project\IMG_20250824_132638.jpg">
+        <div class="clock-container">
+            <h1 class="clock-title">made by pranshu pal</h1>
+            
+            <div class="analog-clock">
+                <div class="clock-face" id="clockFace" img src="C:\Users\prans\OneDrive\Desktop\desktop shortcut\black box ai project\IMG_20250824_132638.jpg">
+                    <!-- Roman numerals will be generated by JavaScript -->
+                </div>
+                <div class="hand hour-hand" id="hourHand"></div>
+                <div class="hand minute-hand" id="minuteHand"></div>
+                <div class="hand second-hand" id="secondHand"></div>
+                <div class="center-circle"></div>
+            </div>
+
+            <div class="digital-clock">
+                <span class="time-segment" id="hours">00</span>
+                <span class="colon">:</span>
+                <span class="time-segment" id="minutes">00</span>
+                <span class="colon">:</span>
+                <span class="time-segment" id="seconds">00</span>
+            </div>
+
+            <div class="date-display" id="dateDisplay"></div>
+        </div>
+
+        <!-- Poetry Gallery Section -->
+        <div class="poetry-gallery">
+            <h2 class="gallery-title"> <b>Beautiful Poetry on Clocks and Time </b> </h2>
+            
+            <div class="gallery-grid">
+                <!-- Card 1 -->
+                <div class="poetry-card">
+                    <img src="https://placehold.co/600x400/667eea/ffffff" alt="Vintage brass pocket watch with intricate engravings and chain on wooden background" class="clock-image" onerror="this.style.backgroundColor='#667eea'; this.alt='Vintage clock image'">
+                    <div class="poetry-content">
+                        <p class="shayri-text">"समय की सुई चलती रहती है,<br>पल-पल बदलती कहानी कहती है,<br>जो समझ गया इसकी अहमियत,<br>वही जीवन की असली कला जानता है।"</p>
+                        <p class="shayri-author">- अज्ञात</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="poetry-card">
+                    <img src="https://placehold.co/600x400/764ba2/ffffff" alt="Modern minimalist wall clock with clean lines and golden accents against white background" class="clock-image" onerror="this.style.backgroundColor='#764ba2'; this.alt='Modern clock image'">
+                    <div class="poetry-content">
+                        <p class="shayri-text">"घड़ी की टिक-टिक बोलती है,<br>हर पल नया संदेश देती है,<br>बीता समय कभी लौटकर नहीं आता,<br>इसलिए हर पल को संजोकर रखना।"</p>
+                        <p class="shayri-author">- कबीर</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="poetry-card">
+                    <img src="https://placehold.co/600x400/ff6b6b/ffffff" alt="Antique grandfather clock with wooden carvings and pendulum in classic library setting" class="clock-image" onerror="this.style.backgroundColor='#ff6b6b'; this.alt='Grandfather clock image'">
+                    <div class="poetry-content">
+                        <p class="shayri-text">"समय सबसे बड़ा शिक्षक है,<br>वह सबक सिखाकर चला जाता है,<br>जो नहीं सीख पाया उसके सबक,<br>वह जीवन भर पछताता रहता है।"</p>
+                        <p class="shayri-author">- मीरा बाई</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="poetry-card">
+                    <img src="https://placehold.co/600x400/4ecdc4/ffffff" alt="Elegant digital alarm clock with blue LED display on nightstand" class="clock-image" onerror="this.style.backgroundColor='#4ecdc4'; this.alt='Digital clock image'">
+                    <div class="poetry-content">
+                        <p class="shayri-text">"हर घड़ी एक नई शुरुआत है,<br>हर पल एक नया अवसर है,<br>समय के साथ चलना सीखो,<br>सफलता तुम्हारे कदम चूमेगी।"</p>
+                        <p class="shayri-author">- रहीम</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="poetry-card">
+                    <img src="https://placehold.co/600x400/45b7d1/ffffff" alt="Beautiful sundial in garden with Roman numerals and stone base during golden hour" class="clock-image" onerror="this.style.backgroundColor='#45b7d1'; this.alt='Sundial clock image'">
+                    <div class="poetry-content">
+                        <p class="shayri-text">"समय की धारा अविरल बहती है,<br>न दौड़ सकते हैं, न रोक सकते हैं,<br>बस इसके साथ बहना सीखो,<br>जीवन की सुंदरता महसूस करो।"</p>
+                        <p class="shayri-author">- तुलसीदास</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const milliseconds = now.getMilliseconds();
+
+            // Update analog clock
+            const hourHand = document.getElementById('hourHand');
+            const minuteHand = document.getElementById('minuteHand');
+            const secondHand = document.getElementById('secondHand');
+
+            // Calculate angles with smooth transitions
+            const secondAngle = (seconds + milliseconds / 1000) * 6; // 360/60 = 6 degrees per second
+            const minuteAngle = (minutes + seconds / 60) * 6; // 6 degrees per minute
+            const hourAngle = (hours % 12 + minutes / 60) * 30; // 360/12 = 30 degrees per hour
+
+            secondHand.style.transform = `translateX(-50%) rotate(${secondAngle}deg)`;
+            minuteHand.style.transform = `translateX(-50%) rotate(${minuteAngle}deg)`;
+            hourHand.style.transform = `translateX(-50%) rotate(${hourAngle}deg)`;
+
+            // Update digital clock
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+            // Update date display
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString('hi-IN', options);
+        }
+
+        function createRomanNumerals() {
+            const clockFace = document.getElementById('clockFace');
+            const romanNumerals = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+            const radius = 110; // Distance from center
+            
+            romanNumerals.forEach((numeral, index) => {
+                const numeralElement = document.createElement('div');
+                numeralElement.className = 'roman-numeral';
+                numeralElement.textContent = numeral;
+                
+                // Mark main numerals (12, 3, 6, 9) with different style
+                if (index % 3 === 0) {
+                    numeralElement.className += ' main';
+                }
+                
+                // Calculate position (starting from top/12 o'clock position)
+                const angle = index * 30; // 30 degrees per numeral
+                const radian = angle * Math.PI / 180;
+                
+                const x = Math.sin(radian) * radius;
+                const y = -Math.cos(radian) * radius;
+                
+                numeralElement.style.left = `calc(50% + ${x}px - 12px)`; // Adjust for element width
+                numeralElement.style.top = `calc(50% + ${y}px - 12px)`; // Adjust for element height
+                
+                clockFace.appendChild(numeralElement);
+            });
+        }
+
+        // Initialize clock
+        createRomanNumerals();
+        updateClock();
+        setInterval(updateClock, 50); // Update every 50ms for smooth animation
+
+        // Add smooth transition after initial load
+        setTimeout(() => {
+            document.querySelectorAll('.hand').forEach(hand => {
+                hand.style.transition = 'transform 0.3s cubic-bezier(0.4, 2.3, 0.3, 1)';
+            });
+        }, 1000);
+    </script>
+</body>
+</html>
+
